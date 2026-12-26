@@ -1,14 +1,7 @@
-bubi.in: Don't Press Bubi
+bubi.in
 
-TRY IT: double-click index.html.
+index.html + quiz.js: the daily film quiz. films.js: the films and the daily sets.
+game.html: press him while he is not looking. story.html: the 100 presses.
 
-PUT IT ONLINE: in Cloudflare (free account), open Workers & Pages, create a Pages project by uploading files, and drag in this whole folder.
-Then open the project's Custom domains and add bubi.in.
-OR USE VERCEL: sign in, go to vercel.com/drop and drag in this whole folder.
-Then open the project's Settings, Domains and add bubi.in.
-
-CHANGE THE JOKES: open bubi.js. The list called S is the 100 presses in English, and HI has the Hinglish for each line.
-
-ADS, LATER: apply at google.com/adsense, then paste Google's script where index.html says "AdSense".
-Put ad units only in the marked spot below the game. Never place them near Bubi.
-
+ADD MORE FILMS: add films and new sets at the END of films.js. Never reorder old sets, or past days change.
+THE FIRST 7 SETS are the extra quizzes. The rest are one per day from 26 December 2026. After the last one they start again.
