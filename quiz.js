@@ -64,8 +64,8 @@ const T = {
   quiz: ['Aaj ka quiz', 'Today’s quiz'], old: ['Quiz #{n}', 'Quiz #{n}'], extra: ['Extra quiz {n}', 'Extra quiz {n}'], ph: ['Film ka naam likho', 'Type the film name'], hint: ['Hint do', 'Give me a hint'], ask: ['Dost se poocho', 'Ask a friend'], skip: ['Haar maani', 'I give up'],
   star: ['Star', 'Stars'], first: ['Pehle akshar khol diye.', 'First letters are open.'], next: ['Agli film', 'Next film'], done: ['Score dekho', 'See my score'], none: ['Yeh naam list mein nahi mila. Spelling badal ke dekho.', 'I can’t find that name. Try another spelling.'],
   left: ['{n} mauke baaki', '{n} tries left'], left1: ['Aakhri mauka', 'Last try'], share: ['WhatsApp par bhejo', 'Send on WhatsApp'], copy: ['Score copy karo', 'Copy score'], copied: ['Copy ho gaya', 'Copied'], more: ['Aur khelo', 'Play more'], tomorrow: ['Naye 5 film', 'Five new films in'], streak: ['Streak', 'Streak'], days: ['{n} din', '{n} days'], day: ['1 din', '1 day'],
-  ready: ['Naya quiz aa gaya. Khelo!', 'A new quiz is here. Play!'], back: ['Aaj ka quiz', 'Today’s quiz'], pick: ['Aur quiz', 'More quizzes'], pickSub: ['Yeh streak mein nahi ginte. Mazze ke liye hain.', 'These don’t count for your streak. They’re just for fun.'], past: ['Purane quiz', 'Past quizzes'], extras: ['Extra quiz', 'Extra quizzes'], other: ['Bubi ke games', 'Bubi’s other games'], game: ['Dabao, jab woh na dekhe', 'Press him while he isn’t looking'], story: ['Bubi ko 100 baar dabao', 'Press Bubi 100 times'],
-  shareHead: ['Bubi filmi quiz #{n}', 'Bubi film quiz #{n}'], dare: ['Tum kitne pakdoge?', 'How many can you get?'], askMsg: ['Yeh kaunsi film hai? {e}', 'Which film is this? {e}'], soon: ['Share bubi.in par chalega.', 'Sharing works on bubi.in.']
+  ready: ['Naya quiz aa gaya. Khelo!', 'A new quiz is here. Play!'], back: ['Aaj ka quiz', 'Today’s quiz'], pick: ['Aur quiz', 'More quizzes'], pickSub: ['Yeh streak mein nahi ginte. Mazze ke liye hain.', 'These don’t count for your streak. They’re just for fun.'], past: ['Purane quiz', 'Past quizzes'], extras: ['Extra quiz', 'Extra quizzes'], other: ['Bubi ke games', 'Bubi’s other games'], game: ['Don’t Get Caught', 'Don’t Get Caught'], story: ['Bubi ko 100 baar dabao', 'Press Bubi 100 times'],
+  shareHead: ['Bubi film quiz #{n}', 'Bubi film quiz #{n}'], dare: ['Tum kitne pakdoge?', 'How many can you get?'], askMsg: ['Yeh kaunsi film hai? {e}', 'Which film is this? {e}'], soon: ['Share bubi.in par chalega.', 'Sharing works on bubi.in.']
 };
 const SAY = {
   start: [['Paanch film. Emoji dekho, naam batao.', 'Five films. Read the emojis, name the film.']],
@@ -134,7 +134,7 @@ function ask() {
   app.innerHTML = `<div class="head"><h1>${esc(titleOf(run.k))}</h1>${dots(run.r, i)}</div>${host()}
   <section class="card"><div class="emo${[...f[2].matchAll(/\p{RI}{2}|[0-9]\uFE0F?\u20E3|\p{Emoji_Presentation}|\p{Emoji}\uFE0F/gu)].length > 4 ? ' many' : ''}" role="img" aria-label="${esc(f[2])}">${f[2]}</div>${boxes(f[0])}<p class="tip" id="tip"></p>
     <form autocomplete="off"><input id="in" type="text" placeholder="${esc(t('ph'))}" aria-label="${esc(t('ph'))}" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="list"><ul id="list" role="listbox"></ul></form>
-    <div class="row"><button type="button" id="hint" data-t="hint">${esc(t('hint'))}</button><a id="ask" href="https://wa.me/?text=${encodeURIComponent(T.askMsg[lang === 'hi' ? 0 : 1].replace('{e}', f[2]) + ' https://bubi.in')}" target="_blank" rel="noopener" data-t="ask">${esc(t('ask'))}</a></div></section>`;
+    <div class="row"><button type="button" id="hint" data-t="hint">${esc(t('hint'))}</button><a id="ask" href="https://wa.me/?text=${encodeURIComponent(T.askMsg[lang === 'hi' ? 0 : 1].replace('{e}', f[2]) + ' https://bubi.in/quiz')}" target="_blank" rel="noopener" data-t="ask">${esc(t('ask'))}</a></div></section>`;
   const input = $('#in'), list = $('#list');
   const fill = () => { const m = find(input.value); list.innerHTML = m.map(x => `<li role="option"><button type="button" data-i="${x}">${esc(films[x][0])}</button></li>`).join(''); input.setAttribute('aria-expanded', m.length > 0); return m; };
   input.oninput = () => { fill(); };
@@ -167,7 +167,7 @@ function settle(res) {
   $('#next').onclick = () => { if (last) finish(true); else { line = any(SAY.ask); mood = 'smug'; ask(); } }; $('#next').focus({ preventScroll: true }); $('.head').scrollIntoView({ block: 'start' });
 }
 const squares = r => r.map(x => x === 1 ? '🟩' : x ? '🟨' : '🟥').join('');
-function text() { const n = +run.k.slice(1), s = streak(), daily = run.k[0] === 'd'; return `${daily ? t('shareHead', n) : 'Bubi ' + t('extra', n)}: ${run.r.filter(Boolean).length}/5\n${squares(run.r)}${daily && s > 1 ? `\n🔥 ${t('streak')} ${s}` : ''}\n${t('dare')} https://bubi.in`; }
+function text() { const n = +run.k.slice(1), s = streak(), daily = run.k[0] === 'd'; return `${daily ? t('shareHead', n) : 'Bubi ' + t('extra', n)}: ${run.r.filter(Boolean).length}/5\n${squares(run.r)}${daily && s > 1 ? `\n🔥 ${t('streak')} ${s}` : ''}\n${t('dare')} https://bubi.in/quiz`; }
 function finish(fresh) {
   const n = run.r.filter(Boolean).length, s = streak(); document.documentElement.style.setProperty('--bg', GROUND[n % 5]); mood = ['shock', 'sad', 'flat', 'smug', 'love', 'laugh'][n]; line = any(SAY.end[n]); if (fresh) sound(n === 5 ? 'entry' : n > 2 ? 'tada' : 'sad');
   app.innerHTML = `<div class="head"><h1>${esc(titleOf(run.k))}</h1></div>${host()}
@@ -194,9 +194,8 @@ $('#lang').onclick = () => {
   if (!run) return menu(); if ($('.end')) return finish(false);
   /* switch the words in place, so a half-played film keeps its hints */
   $('h1').textContent = titleOf(run.k); $('#say').textContent = w(line); document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
-  const i = $('#in'); if (i) { i.placeholder = t('ph'); i.setAttribute('aria-label', t('ph')); if (run.tries) hints(); const f = films[run.set[run.r.length]]; $('#ask').href = 'https://wa.me/?text=' + encodeURIComponent(w(T.askMsg).replace('{e}', f[2]) + ' https://bubi.in'); }
+  const i = $('#in'); if (i) { i.placeholder = t('ph'); i.setAttribute('aria-label', t('ph')); if (run.tries) hints(); const f = films[run.set[run.r.length]]; $('#ask').href = 'https://wa.me/?text=' + encodeURIComponent(w(T.askMsg).replace('{e}', f[2]) + ' https://bubi.in/quiz'); }
 };
 $('#mute').onclick = e => { muted = !muted; e.target.textContent = muted ? 'Unmute' : 'Mute'; };
-$('#logo').onclick = e => { e.preventDefault(); open('d' + todayNo()); };
 addEventListener('load', loadBank); open('d' + todayNo());
 }

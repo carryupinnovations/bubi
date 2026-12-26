@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Film Quiz: guess the Bollywood film from emojis, daily</title>
+<meta name="description" content="Five films in emojis, new every day. Guess the Bollywood film, keep your streak and beat your family group. Free, no login.">
+<link rel="canonical" href="https://bubi.in/quiz">
+<meta property="og:title" content="Emoji dekho, film batao.">
+<meta property="og:description" content="Roz 5 nayi film. Tum kitni pakdoge?">
+<meta property="og:image" content="https://bubi.in/og-quiz.png">
+<meta property="og:url" content="https://bubi.in/quiz">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF9DBB">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<!-- AdSense: paste Google's site script here once approved -->
+<style>
+@font-face{font-family:Gab;src:url(font.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#2A1036;--bg:#FF9DBB;--soft:#6B5276}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);transition:background .3s;-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.45 Gab,system-ui,sans-serif;color:var(--ink)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+header{display:flex;align-items:center;gap:1.1rem;max-width:36rem;margin:auto;padding:.7rem 1.1rem}
+#logo{font-weight:900;font-size:1.7rem;letter-spacing:-.04em;text-decoration:none;margin-right:auto;line-height:1}
+header button,.link{background:none;border:0;padding:.5rem 0;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+main{max-width:36rem;margin:auto;padding:0 1.1rem 2.2rem;min-height:calc(100vh - 3.6rem);min-height:calc(100svh - 3.6rem)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:1rem;scroll-margin-top:.6rem}
+h1{font-weight:800;font-size:1.35rem;letter-spacing:-.01em;line-height:1.2}
+.dots{display:flex;gap:.35rem}.dots i{width:1.35rem;height:1.35rem;border:2.5px solid var(--ink);border-radius:5px;background:#ffffff70}
+.dots .now{background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}.dots .g{background:#2FAE66}.dots .y{background:#FFD21F}.dots .r{background:#E5322D}
+.host{display:grid;grid-template-columns:1fr 8.2rem;gap:.8rem;align-items:center;height:8.2rem;margin-top:.5rem;overflow:hidden}
+#say{font-weight:800;font-size:clamp(1.25rem,5.6vw,1.75rem);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+#bubi{align-self:start;line-height:0;transform-origin:50% 100%;margin-top:.5rem}#bubi svg{width:100%;height:auto}
+.card{position:relative;background:#fff;border-radius:20px;padding:1.4rem 1.1rem 1.2rem;scroll-margin-top:.5rem}
+.emo{font-size:clamp(3rem,15vw,4.4rem);line-height:1.15;text-align:center;letter-spacing:.06em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emo.many{font-size:clamp(2.3rem,11.6vw,3.7rem);letter-spacing:.02em}
+.boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .9rem;margin:1.1rem 0 .3rem}
+.boxes span{display:flex;gap:3px;align-items:flex-end}
+.boxes b{width:1.32rem;height:1.75rem;border-bottom:3px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:1.15rem;line-height:1;text-transform:uppercase}
+.boxes em{font-style:normal;font-weight:800;line-height:1.6rem}
+.won b{background:#C9F2D6}.lost b{background:#FFD3CC}
+.tip{text-align:center;color:var(--soft);font-weight:600;min-height:1.5em;margin-top:.5rem;white-space:pre-line}
+form{margin-top:.5rem}
+input{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:.85rem 1rem;font-weight:700;font-size:1.15rem;background:#fff}
+input::placeholder{color:#78637f;opacity:1;font-weight:500}
+#list{list-style:none;padding:0;display:grid;gap:.4rem}#list:not(:empty){margin-top:.5rem}
+#list button{width:100%;text-align:left;border:0;border-radius:10px;padding:.8rem 1rem;font-weight:700;background:#F3E9F5}
+#list li:first-child button{background:var(--ink);color:#fff}
+.row{display:flex;gap:.6rem;margin-top:.8rem}
+.row>*{flex:1;text-align:center;text-decoration:none;border:2.5px solid var(--ink);background:#fff;border-radius:12px;padding:.75rem .5rem;font-weight:700;line-height:1.25}
+.main{display:block;width:100%;text-align:center;text-decoration:none;background:var(--ink)!important;color:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:.95rem;font-weight:800;font-size:1.15rem}
+.end .dots{justify-content:center}.big{font-weight:900;font-size:5rem;line-height:.95;letter-spacing:-.05em;text-align:center;margin-bottom:.7rem}
+.ans{list-style:none;padding:0;margin:1.1rem 0}.ans li{display:grid;grid-template-columns:8.6rem 1fr;gap:.7rem;align-items:center;padding:.45rem 0;border-top:1.5px solid #E6DAE9}.ans span{font-size:1.15rem;line-height:1.3;white-space:nowrap}.ans b{font-weight:700;line-height:1.2;overflow-wrap:anywhere}.ans .no{color:#B3211C}
+.foot{display:flex;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;margin-top:1rem;font-variant-numeric:tabular-nums}
+.pick{margin-top:1rem}.pick h2{font-size:1.15rem;font-weight:800;margin:1.2rem 0 .6rem}.pick h2:first-child{margin-top:0}.pick .tip{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4rem,1fr));gap:.5rem}.grid button{border:2.5px solid var(--ink);border-radius:12px;background:#fff;height:4rem;font-weight:800;font-size:1.15rem;line-height:1.1}.grid small{display:block;font-size:.875rem;font-weight:600;color:var(--soft)}
+.typing header,.typing .host{display:none}
+article{background:#fff;padding:3.2rem 1.25rem 2.5rem}article>*{max-width:34rem;margin-inline:auto}
+article h2{font-weight:800;font-size:1.7rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:.6rem}article p+h2{margin-top:2rem}article p+p{margin-top:.8rem}
+.ad{margin-block:2rem}.ad:empty{display:none}
+@media(min-width:40rem){.typing header{display:flex}.typing .host{display:grid}}
+</style>
+</head>
+<body>
+<header><a href="/" id="logo">bubi</a><button id="lang" type="button"></button><button id="mute" type="button">Mute</button></header>
+<main id="app"><h1>Daily Film Quiz</h1></main>
+<article>
+  <h2>How to play</h2>
+  <p>Each day has five Hindi and pan-Indian films, written in emojis. Start typing a name and pick the film from the list. You get three tries. After the first miss Bubi tells you the stars, and after the second he opens the first letter of every word.</p>
+  <p>Green means you got it first time, yellow means you needed help, and red means the film won. The quiz changes at midnight, India time, and everyone gets the same five films.</p>
+  <h2>Who is Bubi?</h2>
+  <p>A small orange creature who has seen every film and trusts nobody’s taste. He lives here and would rather not be pressed.</p>
+  <!-- AdSense: put ad units only here, below the quiz -->
+  <div class="ad"></div>
+  <p><a href="/">All games</a>&emsp;<a href="/about">About</a>&emsp;<a href="/privacy">Privacy</a></p>
+</article>
+<script src="films.js"></script>
+<script src="sfx.js" defer></script>
+<script src="quiz.js"></script>
+</body>
+</html>
